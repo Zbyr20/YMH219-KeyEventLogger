@@ -34,7 +34,7 @@ Komut satırından: `dotnet run --project KeyEventLogger`
 ### İsteğe bağlı geliştirmeler (yapıldı)
 
 - ✅ **İstatistik:** toplam kayıt, olay türüne göre sayılar ve **en sık basılan 8 tuş**.
-- ✅ **Tarih/saat aralığına göre filtreleme** (`DateTimePicker` ile başlangıç–bitiş).
+- ✅ **Tarih/saat aralığına göre filtreleme** (`DateTimePicker` ile başlangıç–bitiş). Aralık saniye hassasiyetindedir ve iki uç dahildir: bitiş `16:19:24` ise `16:19:24.999`'daki kayıt da listelenir.
 
 ## Sınıf Yapısı
 
@@ -46,6 +46,8 @@ KeyEventLog           → kayıt listesi + kayıt durumu (IsRecording), Start/St
                          olaylar: RecordAdded, RecordingStateChanged, Cleared
 KeyStat               → istatistik satırı (tuş, sayı)
 LogFileWriter         → kayıtları StreamWriter ile .txt dosyasına yazar
+LogFormat             → dosyadaki zaman biçimi ve önerilen dosya adı (her zaman InvariantCulture)
+SecondRange           → filtre aralığı: uçları saniyeye yuvarlar, bitiş saniyesini tamamen dahil eder
 MainForm              → arayüz; form olaylarını KeyEventLog'a iletir, log olaylarına göre ekranı günceller
 ```
 
@@ -64,6 +66,18 @@ Form, kayıt mantığını bilmez: yalnızca `KeyEventLog`'un metotlarını ça�
 ...
 # Toplam kayıt: 20
 ```
+
+Dosyadaki zaman damgaları sistem dilinden bağımsızdır: Fince/Danca Windows'ta `16.19.24` ya da Tayca/Arapça/Farsça Windows'ta `2569`/`1448`/`1405` yılı yerine her zaman yukarıdaki biçim yazılır.
+
+## Testler
+
+`KeyEventLogger.Tests` NuGet paketi kullanmayan küçük bir konsol projesidir. `Logging` klasöründeki dosyaları bağlantı olarak derler; Windows Forms'tan kullanılan birkaç türün (`Keys`, `KeyEventArgs`…) küçük bir taklidi `WinFormsStubs.cs` içindedir. Bu yüzden Windows olmadan da çalışır.
+
+```
+dotnet run --project KeyEventLogger.Tests
+```
+
+Tüm testler geçerse çıkış kodu `0`'dır (`32 passed, 0 failed`).
 
 ## Ekran Görüntüleri
 

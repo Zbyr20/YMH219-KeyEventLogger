@@ -132,7 +132,7 @@ namespace KeyEventLogger
                 return;
             }
 
-            saveFileDialog.FileName = "key-events-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".txt";
+            saveFileDialog.FileName = LogFormat.SuggestedFileName(DateTime.Now);
             if (saveFileDialog.ShowDialog(this) != DialogResult.OK) return;
 
             try

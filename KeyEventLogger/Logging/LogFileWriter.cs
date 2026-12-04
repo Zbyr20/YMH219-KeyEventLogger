@@ -22,7 +22,7 @@ namespace KeyEventLogger.Logging
             using (var writer = new StreamWriter(path, false, new UTF8Encoding(true)))
             {
                 writer.WriteLine("# YMH219 Key Event Logger - kayıt dosyası");
-                writer.WriteLine("# Oluşturulma: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                writer.WriteLine("# Oluşturulma: " + LogFormat.HeaderTime(DateTime.Now));
                 writer.WriteLine("# Biçim: Zaman | Olay | Tuş | [Değiştiriciler]");
                 writer.WriteLine();
 
