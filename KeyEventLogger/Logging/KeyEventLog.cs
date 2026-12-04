@@ -77,14 +77,15 @@ namespace KeyEventLogger.Logging
             if (handler != null) handler(this, EventArgs.Empty);
         }
 
-        /// <summary>Verilen zaman aralığındaki kayıtları döner (uçlar dahil).</summary>
+        /// <summary>
+        /// Verilen zaman aralığındaki kayıtları döner. Aralık saniye hassasiyetindedir
+        /// ve iki uç dahildir: bitiş 16:19:24 ise 16:19:24.999'daki kayıt da gelir
+        /// (filtre kutuları milisaniye göstermez; bkz. <see cref="SecondRange"/>).
+        /// </summary>
         public List<KeyEventRecord> Filter(DateTime from, DateTime to)
         {
-            if (from > to)
-            {
-                DateTime tmp = from; from = to; to = tmp;
-            }
-            return _records.Where(r => r.Time >= from && r.Time <= to).ToList();
+            SecondRange range = new SecondRange(from, to);
+            return _records.Where(r => range.Contains(r.Time)).ToList();
         }
 
         /// <summary>

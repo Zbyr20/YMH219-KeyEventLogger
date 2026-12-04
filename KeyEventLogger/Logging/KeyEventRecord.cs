@@ -67,8 +67,10 @@ namespace KeyEventLogger.Logging
         public string ToLogLine()
         {
             string mods = ModifiersText.Length > 0 ? "  [" + ModifiersText + "]" : "";
-            return string.Format("{0:yyyy-MM-dd HH:mm:ss.fff}  {1,-8}  {2}{3}",
-                Time, Kind, KeyName, mods);
+            // Zaman her sistemde aynı biçimde yazılsın diye LogFormat kullanılır
+            // (sistem diline göre ':' → '.' veya 2026 → 2569 olmasın).
+            return string.Format("{0}  {1,-8}  {2}{3}",
+                LogFormat.Timestamp(Time), Kind, KeyName, mods);
         }
 
         public override string ToString()

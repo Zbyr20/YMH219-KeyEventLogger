@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    NuGet paketi kullanmayan küçük test projesi (konsol uygulaması).
+    Çalıştırma komutu için README.md dosyasındaki "Testler" bölümüne bakın.
+    Uygulamanın Logging klasöründeki dosyalar buraya bağlantı (Link) olarak eklenir.
+    KeyEventRecord, Windows Forms'tan yalnızca Keys / KeyEventArgs / KeyPressEventArgs /
+    Control.ModifierKeys kullanır; bunların küçük bir taklidi WinFormsStubs.cs içindedir.
+    Böylece testler Windows olmadan da (ör. Linux, CI) çalışır.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>KeyEventLogger.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\KeyEventLogger\Logging\KeyEventLog.cs" Link="Linked\KeyEventLog.cs" />
+    <Compile Include="..\KeyEventLogger\Logging\KeyEventRecord.cs" Link="Linked\KeyEventRecord.cs" />
+    <Compile Include="..\KeyEventLogger\Logging\LogFileWriter.cs" Link="Linked\LogFileWriter.cs" />
+    <Compile Include="..\KeyEventLogger\Logging\LogFormat.cs" Link="Linked\LogFormat.cs" />
+    <Compile Include="..\KeyEventLogger\Logging\SecondRange.cs" Link="Linked\SecondRange.cs" />
+  </ItemGroup>
+
+</Project>
